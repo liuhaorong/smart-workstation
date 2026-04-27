@@ -5,6 +5,8 @@ import { Globe, Moon, Sun } from 'lucide-react';
 import SapOrderPage from './SapOrderPage';
 import orbisLogo from './orbis-logo-official.svg';
 
+const SHOW_ORBIS_LOGO = false;
+
 export default function App() {
   const [locale, setLocale] = useState('zh');
   const [themeMode, setThemeMode] = useState('light'); // 'light', 'dark'
@@ -62,12 +64,14 @@ export default function App() {
           {/* 顶部导航栏 */}
           <header className={`${themeMode === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'} h-16 border-b flex items-center justify-between gap-3 px-4 lg:px-6 shrink-0 relative z-50 transition-colors`}>
             {/* 左侧：Logo 与 标题 */}
-            <div className="flex min-w-[400px] shrink-0 items-center gap-3 overflow-visible">
-              <img
-                src={orbisLogo}
-                alt="Orbis"
-                className="block h-9 w-auto shrink-0 object-contain"
-              />
+            <div className={`flex min-w-[400px] shrink-0 items-center overflow-visible ${SHOW_ORBIS_LOGO ? 'gap-3' : ''}`}>
+              {SHOW_ORBIS_LOGO ? (
+                <img
+                  src={orbisLogo}
+                  alt="Orbis"
+                  className="block h-9 w-auto shrink-0 object-contain"
+                />
+              ) : null}
               <span className={`whitespace-nowrap font-bold text-[16px] ${themeMode === 'dark' ? 'text-gray-200' : 'text-gray-800'}`}>智能货柜工作站</span>
             </div>
 
